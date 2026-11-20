@@ -6,7 +6,7 @@ import {
   SurfaceCard,
 } from '../components/ui/PageFrame';
 import DirectoryCard from '../components/ui/DirectoryCard';
-import { useParams } from 'react-router';
+import { useLocation, useParams } from 'react-router';
 import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -28,21 +28,36 @@ import SEO from '../components/SEO';
 import ContactView from '../components/government/ContactView';
 import ExecutiveView from '../components/government/ExecutiveView';
 import LegislativeView from '../components/government/LegislativeView';
+import ProjectsMap from '../components/government/ProjectsMap';
+import { projectsBody } from '../components/government/nationalProjects';
 import { parseContactMarkdown } from '../components/government/contactDirectory';
 import { parseExecutiveMarkdown } from '../components/government/executiveProfile';
-import { parseLegislativeMarkdown } from '../components/government/legislativeRoster';
+import {
+  legislativePageMeta,
+  parseLegislativeMarkdown,
+} from '../components/government/legislativeRoster';
 import { FileText } from 'lucide-react';
 
 interface DocumentProps {
   theme?: string;
   categoryType?: 'service' | 'government';
+  slug?: string;
+  category?: string;
 }
 
 export default function Document({
   theme: initialTheme = 'default',
   categoryType,
+  slug,
+  category: categoryProp,
 }: DocumentProps) {
-  const { documentSlug, category } = useParams();
+  const params = useParams();
+  const { pathname } = useLocation();
+  const documentSlug = slug ?? params.documentSlug;
+  const category = categoryProp ?? params.category;
+  const siteUrl = (
+    import.meta.env.VITE_WEBSITE_URL || 'https://betterocampo.org'
+  ).replace(/\/$/, '');
   const [markdownContent, setMarkdownContent] =
     useState<MarkdownContent | null>(null);
   const [nestedIndex, setNestedIndex] = useState<CategoryIndex | null>(null);
@@ -103,18 +118,25 @@ export default function Document({
         );
         setMarkdownContent(content);
 
-        setBreadcrumbs([
-          { label: 'Home', href: '/' },
-          { label: sectionLabel, href: sectionHref },
-          {
-            label: categoryData?.category ?? category,
-            href: `${sectionHref}/${category}`,
-          },
-          {
-            label: content.title ?? documentSlug,
-            href: `${sectionHref}/${category}/${documentSlug}`,
-          },
-        ]);
+        setBreadcrumbs(
+          documentSlug === 'projects'
+            ? [
+                { label: 'Home', href: '/' },
+                { label: 'Projects', href: '/projects' },
+              ]
+            : [
+                { label: 'Home', href: '/' },
+                { label: sectionLabel, href: sectionHref },
+                {
+                  label: categoryData?.category ?? category,
+                  href: `${sectionHref}/${category}`,
+                },
+                {
+                  label: content.title ?? documentSlug,
+                  href: `${sectionHref}/${category}/${documentSlug}`,
+                },
+              ]
+        );
       } catch (err) {
         setError(
           err instanceof Error ? err.message : 'Failed to load document'
@@ -204,23 +226,33 @@ export default function Document({
     documentSlug === 'executive'
       ? parseExecutiveMarkdown(markdownContent.content)
       : null;
+  const legislativeMeta = legislativeRoster
+    ? legislativePageMeta(legislativeRoster, `${siteUrl}${pathname}`, siteUrl)
+    : null;
 
   return (
     <>
       <SEO
-        title={markdownContent.title || documentSlug}
+        title={legislativeMeta?.title || markdownContent.title || documentSlug}
         description={
+          legislativeMeta?.description ||
           markdownContent.description ||
           `Government service information for ${documentSlug}`
         }
-        keywords={`${documentSlug}, government services, public services, local government`}
+        keywords={
+          legislativeMeta?.keywords ||
+          `${documentSlug}, government services, public services, local government`
+        }
+        url={legislativeMeta ? `${siteUrl}${pathname}` : undefined}
+        jsonLd={legislativeMeta?.jsonLd}
       />
       <CivicPage>
         <Breadcrumbs items={breadcrumbs} />
         {legislativeRoster ? (
           <>
             <PageHeader
-              title={markdownContent.title || 'Sangguniang Bayan'}
+              eyebrow={`Camarines Sur · ${legislativeRoster.term}`}
+              title={legislativeMeta?.title || 'Sangguniang Bayan'}
               description={
                 legislativeRoster.summary ||
                 markdownContent.description ||
@@ -252,6 +284,24 @@ export default function Document({
               }
             />
             <ExecutiveView profile={executiveProfile} />
+          </>
+        ) : documentSlug === 'projects' ? (
+          <>
+            <PageHeader
+              title={markdownContent.title || 'Projects'}
+              description={markdownContent.description}
+            />
+            <ProjectsMap markdown={markdownContent.content} />
+            <SurfaceCard as="article" className="p-5 sm:p-8">
+              <div className="markdown-content">
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={markdownComponents}
+                >
+                  {projectsBody(markdownContent.content)}
+                </ReactMarkdown>
+              </div>
+            </SurfaceCard>
           </>
         ) : (
           <SurfaceCard as="article" className="p-5 sm:p-8">
