@@ -1,9 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ArrowRight, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { RESIDENT_QUICK_LINKS } from '../../data/residentNeeds';
-import HairlineLedgers from '../hairline/HairlineLedgers';
+import HairlineMap from '../hairline/HairlineMap';
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -18,19 +18,27 @@ export default function Hero() {
   };
 
   return (
-    <section className="font-inter relative isolate w-full overflow-hidden pt-10 pb-12 selection:bg-primary-200 selection:text-gray-950 sm:pt-14 sm:pb-16">
+    <section className="font-inter relative isolate w-full overflow-hidden pt-10 sm:pb-12 selection:bg-primary-200 selection:text-gray-950 sm:pt-14 sm:pb-16">
       <img
-        src="/logos/png/BetterOcampo-Seal.png"
+        src="/logos/webp/BetterOcampo-Seal.webp"
         alt=""
+        width={640}
+        height={640}
+        fetchPriority="high"
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 -right-40 -z-10 w-[34rem] max-w-none -translate-y-1/2 opacity-[0.04] select-none sm:opacity-[0.055] [mask-image:linear-gradient(to_bottom,black_45%,transparent_85%)] sm:-right-32 lg:w-[44rem]"
       />
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] lg:items-start lg:gap-x-8 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)] xl:gap-x-10">
           <div className="animate-civic-fade-up max-w-2xl xl:max-w-3xl">
-            <h1 className="max-w-[14ch] text-[2.125rem] leading-[1.05] sm:leading-[1.02] tracking-tight text-balance text-gray-950 sm:text-6xl lg:text-7xl">
-              Community-driven guide to{' '}
-              <span className="text-primary-800">Ocampo</span>
+            <h1 className="max-w-xl text-[2.125rem] leading-[1.05] tracking-tight text-gray-950 sm:text-6xl lg:text-7xl">
+              <span className="block max-w-[14ch] text-balance sm:leading-[1.02]">
+                Community-driven guide to{' '}
+                <span className="text-primary-800">Ocampo</span>
+              </span>
+              <span className="mt-2 block text-lg font-semibold tracking-tight text-gray-800 sm:mt-3 sm:text-2xl">
+                Camarines Sur
+              </span>
             </h1>
 
             <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-gray-800 sm:mt-5 sm:text-lg">
@@ -47,35 +55,39 @@ export default function Hero() {
               .
             </p>
 
-            <form onSubmit={onSearch} className="mt-5 sm:mt-7" role="search">
+            <form
+              onSubmit={onSearch}
+              className="mt-5 max-w-[88%] sm:mt-7"
+              role="search"
+            >
               <label htmlFor="home-search" className="sr-only">
                 Search this guide
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-700" />
+                <Search className="pointer-events-none hidden sm:block absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-700" />
                 <input
                   id="home-search"
                   type="search"
                   value={query}
                   onChange={event => setQuery(event.target.value)}
                   placeholder="Search services and guides"
-                  className="h-12 w-full rounded-xl border border-gray-300 bg-white pr-32 pl-11 text-base text-gray-950 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] caret-primary-700 outline-none placeholder:text-gray-700 focus:border-primary-600 focus:ring-2 focus:ring-primary-500/25 sm:h-14 sm:rounded-2xl"
+                  className="h-10 w-full rounded-xl border border-gray-300 bg-white sm:pr-32 pl-3 sm:pl-11 text-sm text-gray-950 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] caret-primary-700 outline-none placeholder:text-gray-700 focus:border-primary-600 focus:ring-2 focus:ring-primary-500/25 sm:h-12 sm:rounded-2xl sm:text-base"
                 />
                 <button
                   type="submit"
-                  className="absolute top-1/2 right-2 inline-flex h-10 -translate-y-1/2 items-center gap-1 rounded-xl bg-primary-600 px-4 text-sm font-semibold text-white hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
+                  aria-label="Search"
+                  className="absolute inset-y-1 right-1 inline-flex items-center gap-1 rounded-lg bg-primary-600 px-3.5 text-sm font-semibold text-white hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-inset sm:rounded-xl"
                 >
-                  Search
-                  <ArrowRight className="size-4" />
+                  <Search className="size-4" aria-hidden="true" />
                 </button>
               </div>
               <nav
                 aria-label="Common resident needs"
-                className="mt-1 flex flex-wrap gap-x-3 sm:gap-x-4"
+                className="mt-1 flex flex-wrap gap-x-2 sm:gap-x-4"
               >
                 {RESIDENT_QUICK_LINKS.map(link => {
                   const className =
-                    'inline-flex min-h-11 items-center text-[13px] font-semibold text-primary-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:text-sm';
+                    'inline-flex min-h-5 sm:min-h-11 items-center text-[10px] sm:text-[13px] font-semibold text-primary-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:text-sm';
 
                   if ('external' in link && link.external) {
                     return (
@@ -100,7 +112,7 @@ export default function Hero() {
               </nav>
             </form>
           </div>
-          <HairlineLedgers className="mx-auto mt-8 hidden w-full max-w-md sm:block lg:mx-0 lg:mt-1 lg:max-w-none" />
+          <HairlineMap className="mx-auto mt-8 hidden w-full max-w-md translate-y-6 sm:block lg:mx-0 lg:mt-1 lg:max-w-none lg:translate-y-10" />
         </div>
       </div>
     </section>
