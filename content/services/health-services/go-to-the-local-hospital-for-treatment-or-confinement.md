@@ -1,6 +1,6 @@
 # Go to the Local Hospital for Treatment or Confinement — Ocampo, Camarines Sur
 
-This portal does not yet name a municipal hospital, its bed count, or a phone number for Ocampo. The Ocampo Rural Health Unit in Brgy. Poblacion West includes a lying-in facility (DOH facility code DOH000000000001517). That record is not a hospital bed count. For emergencies, go to the nearest emergency room. For a planned admission, ask the Municipal Health Office where residents are referred.
+This portal does not yet have a Department of Health hospital record, a bed count, or a phone number for Ocampo. The Ocampo Rural Health Unit in Brgy. Poblacion West includes a lying-in facility (DOH facility code DOH000000000001517). That record is not a hospital bed count. For emergencies, go to the nearest emergency room. For a planned admission, ask the Municipal Health Office where residents are referred.
 
 Source: Department of Health National Health Facility Registry, and PhilGEPS notice GDS112024174 (12 November 2024).
 
@@ -33,4 +33,6 @@ PhilHealth benefits and No Balance Billing depend on membership category and on 
 
 No hospital trunk line is published here.
 
-A post on the [BFP R5 Ocampo](https://www.facebook.com/109157901666792) page says a drill was held at Ocampo District Hospital. That name is the post's. This page still does not treat it as a confirmed hospital record.
+OpenStreetMap maps a building named Ocampo District Hospital in Brgy. Hanawan. The outline center is about 13.5723 N, 123.4174 E. A post on the [BFP R5 Ocampo](https://www.facebook.com/109157901666792) page uses the same name for a drill. Neither source is a Department of Health facility record, so this page still does not publish beds or a phone number.
+
+OpenStreetMap source: contributors, via the Humanitarian OpenStreetMap Team export on [BetterGov dataset 35](https://data.bettergov.ph/datasets/35) (GeoJSON dated 16 November 2026). Open Database License.
