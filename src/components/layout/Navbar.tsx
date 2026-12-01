@@ -74,7 +74,7 @@ const Navbar: React.FC = () => {
   const reportCtaActive =
     location.pathname === '/report' || location.pathname.startsWith('/report/');
   const reportCtaClass = cn(
-    'inline-flex h-9 max-w-[9.5rem] items-center gap-1.5 rounded-full bg-primary-600 px-3 text-sm font-semibold text-white shadow-[0_4px_14px_-2px_rgba(0,93,245,0.5),0_2px_6px_rgba(15,23,42,0.12)] transition duration-200 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:max-w-none sm:px-3.5',
+    'inline-flex h-9 max-w-9 items-center justify-center gap-1.5 rounded-full bg-primary-600 px-0 text-sm font-semibold text-white shadow-[0_4px_14px_-2px_rgba(0,93,245,0.5),0_2px_6px_rgba(15,23,42,0.12)] transition duration-200 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:max-w-none sm:px-3.5',
     reportCtaActive && 'ring-2 ring-primary-200'
   );
 
@@ -216,9 +216,12 @@ const Navbar: React.FC = () => {
               to="/report"
               className={reportCtaClass}
               aria-current={reportCtaActive ? 'page' : undefined}
+              aria-label={t('navbar.fileReport')}
             >
               <ClipboardList className="size-3.5 shrink-0" aria-hidden />
-              <span className="truncate">{t('navbar.fileReport')}</span>
+              <span className="sr-only sm:not-sr-only sm:truncate">
+                {t('navbar.fileReport')}
+              </span>
             </Link>
             <button
               type="button"

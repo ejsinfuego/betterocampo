@@ -33,6 +33,12 @@ The 10-digit codes used elsewhere on this site for the same places are 050172501
 
 Sources: Department of Health National Health Facility Registry, and PhilGEPS notice GDS112024174 (12 November 2024).
 
+OpenStreetMap maps the same rural health unit and lying-in buildings a short walk south of the municipal hall (about 13.5569 N, 123.3724 E and 13.5570 N, 123.3723 E). That file assigns both buildings to Brgy. San Francisco. This page keeps Brgy. Poblacion West from the Department of Health registry.
+
+The same file marks two private pharmacies near the poblacion: Southstar Drug (13.5591 N, 123.3766 E) and TGP (13.5592 N, 123.3764 E), both in the barangay OpenStreetMap calls San Francisco. They are not the LGU pharmacy. This page still does not name a partner pharmacy for free medicines.
+
+OpenStreetMap source: contributors, via the Humanitarian OpenStreetMap Team export on [BetterGov dataset 35](https://data.bettergov.ph/datasets/35) (GeoJSON dated 16 November 2026). Open Database License.
+
 ## Where to go
 
 - Your barangay health station

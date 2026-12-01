@@ -12,7 +12,7 @@ pages:
 
   - name: 'Go to the local hospital for treatment or confinement'
     slug: 'go-to-the-local-hospital-for-treatment-or-confinement'
-    description: 'Details about local hospital services, treatment options, and confinement procedures.'
+    description: 'The Department of Health record for Ocampo is the rural health unit, not a hospital. OpenStreetMap maps a building named Ocampo District Hospital in Hanawan.'
 
   - name: 'Join health programs (nutrition, dengue control, TB treatment)'
     slug: 'join-health-programs-nutrition-dengue-control-tb-treatment'
