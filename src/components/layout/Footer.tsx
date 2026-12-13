@@ -17,6 +17,7 @@ const quickLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'Government', href: '/government' },
+  { label: 'Finances', href: '/finances' },
   { label: 'About', href: '/about' },
   { label: 'Privacy', href: '/about#privacy' },
 ];
@@ -27,6 +28,10 @@ const sources = [
   { label: 'Freedom of Information', href: 'https://www.foi.gov.ph' },
   { label: 'Official Gazette', href: 'https://www.officialgazette.gov.ph' },
   { label: 'BetterGov.ph', href: 'https://bettergov.ph' },
+  {
+    label: 'COA audits via BetterGov.ph',
+    href: 'https://audits.bettergov.ph/lgu/mun-ocampo-camarines-sur',
+  },
 ];
 
 const Footer: React.FC<{ className?: string }> = ({ className }) => {
