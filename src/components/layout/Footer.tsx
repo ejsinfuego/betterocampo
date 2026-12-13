@@ -198,6 +198,12 @@ const Footer: React.FC<{ className?: string }> = ({ className }) => {
               <p className="font-semibold text-white">
                 {t('footer.copyright')}
               </p>
+              <p
+                className="mt-1 text-[11px] text-primary-300"
+                title={`Built ${__BUILD_DATE__}`}
+              >
+                v{__APP_VERSION__} ({__GIT_SHA__})
+              </p>
               <p className="mt-1 leading-relaxed">
                 Page views and the words in a completed search are sent to
                 Google Analytics. The site does not ask for an account, and it
