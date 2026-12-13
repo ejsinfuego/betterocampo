@@ -143,6 +143,20 @@ function collectDocuments() {
     }
   }
 
+  documents.push({
+    id: 'finances',
+    title: 'Financial transparency',
+    description:
+      'Commission on Audit financial statements, audit opinions, and barangay aggregates for the Municipality of Ocampo, Camarines Sur.',
+    content:
+      'Financial transparency Commission on Audit COA audit opinions findings municipal financial statements barangay aggregates Ocampo Camarines Sur NGAS PPSAS IPSAS',
+    type: 'government',
+    category: 'Finances',
+    categorySlug: 'finances',
+    slug: 'finances',
+    url: '/finances',
+  });
+
   const projectsPath = join(ROOT, 'content/government/departments/projects.md');
   try {
     const raw = prepareMarkdown(
