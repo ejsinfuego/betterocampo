@@ -1,4 +1,4 @@
-import { ArrowRight, Landmark } from 'lucide-react';
+import { ArrowRight, Landmark, Scale } from 'lucide-react';
 import { Link } from 'react-router';
 import { useTranslation } from '../../hooks/useTranslation';
 import { governmentCategories } from '../../data/yamlLoader';
@@ -57,6 +57,13 @@ export default function GovernmentActivitySection({
               footer="Open section"
             />
           ))}
+          <DirectoryCard
+            to="/finances"
+            title={t('finances.cardTitle')}
+            description={t('finances.cardDescription')}
+            icon={<Scale className="size-5" />}
+            footer={t('finances.cardFooter')}
+          />
         </div>
       </CivicPage>
     );
