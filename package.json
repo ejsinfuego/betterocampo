@@ -1,7 +1,7 @@
 {
   "name": "betterocampo",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "npm run index-content && vite",
@@ -16,7 +16,10 @@
     "convert-yaml": "node scripts/yaml-to-json.js",
     "dev:yaml": "npm run convert-yaml && npm run dev",
     "setup": "node scripts/setup-starter-kit.js",
-    "index-content": "node scripts/index-content.mjs && node scripts/sitemap.mjs"
+    "index-content": "node scripts/index-content.mjs && node scripts/sitemap.mjs",
+    "release": "commit-and-tag-version",
+    "release:minor": "commit-and-tag-version --release-as minor",
+    "release:patch": "commit-and-tag-version --release-as patch"
   },
   "overrides": {
     "jwks-rsa": {
@@ -66,6 +69,7 @@
     "@types/react-dom": "^19.1.9",
     "@vercel/node": "^31.0.0",
     "@vitejs/plugin-react": "^6.0.4",
+    "commit-and-tag-version": "^13.6.0",
     "eslint": "^10.8.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
