@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ChevronDown, ClipboardList, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { mainNavigation } from '../../data/navigation';
-import { LANGUAGES } from '../../i18n/languages';
-import type { LanguageType } from '../../types/index';
 import { cn } from '../../lib/utils';
 import HeaderWeather from './HeaderWeather';
 
@@ -23,7 +21,8 @@ const serviceLinks =
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const { t, i18n } = useTranslation();
+  const headerRef = useRef<HTMLElement>(null);
+  const { t } = useTranslation();
   const location = useLocation();
   const siteName = import.meta.env.VITE_GOVERNMENT_NAME || 'Better Ocampo';
 
@@ -31,6 +30,21 @@ const Navbar: React.FC = () => {
     setIsOpen(false);
     setServicesOpen(false);
   }, [location.pathname]);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const apply = () => {
+      document.documentElement.style.setProperty(
+        '--site-header',
+        `${header.offsetHeight}px`
+      );
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!servicesOpen && !isOpen) return;
@@ -42,10 +56,6 @@ const Navbar: React.FC = () => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [servicesOpen, isOpen]);
-
-  const changeLanguage = (newLanguage: LanguageType) => {
-    i18n.changeLanguage(newLanguage);
-  };
 
   const isActive = (href: string) =>
     href === '/'
@@ -61,37 +71,27 @@ const Navbar: React.FC = () => {
     { label: 'About', href: '/about' },
   ];
 
+  const reportCtaActive =
+    location.pathname === '/report' || location.pathname.startsWith('/report/');
+  const reportCtaClass = cn(
+    'inline-flex h-9 max-w-9 items-center justify-center gap-1.5 rounded-full bg-primary-600 px-0 text-sm font-semibold text-white shadow-[0_4px_14px_-2px_rgba(0,93,245,0.5),0_2px_6px_rgba(15,23,42,0.12)] transition duration-200 hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 sm:max-w-none sm:px-3.5',
+    reportCtaActive && 'ring-2 ring-primary-200'
+  );
+
   const linkClass = (active: boolean) =>
     cn(
-      'inline-flex h-10 items-center border-b-2 px-0.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2',
+      'inline-flex h-10 items-center border-b-2 px-0.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 cursor-pointer',
       active
         ? 'border-primary-600 font-semibold text-primary-700'
         : 'border-transparent text-gray-700 hover:border-primary-600 hover:text-gray-950'
     );
 
-  const languageSelect = (id: string) => (
-    <>
-      <label className="sr-only" htmlFor={id}>
-        Language
-      </label>
-      <select
-        id={id}
-        value={i18n.language}
-        onChange={event => changeLanguage(event.target.value as LanguageType)}
-        className="h-9 rounded-lg border border-gray-300 bg-white px-2 text-sm text-gray-900"
-      >
-        {Object.entries(LANGUAGES).map(([code, lang]) => (
-          <option key={code} value={code}>
-            {lang.nativeName}
-          </option>
-        ))}
-      </select>
-    </>
-  );
-
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-50 border-b border-gray-200 bg-white"
+      >
         <div id="hotlines" className="bg-primary-800 text-white">
           <div className="mx-auto flex max-w-7xl items-center gap-3 overflow-x-auto whitespace-nowrap px-4 py-1.5 sm:px-6">
             <HeaderWeather />
@@ -100,7 +100,7 @@ const Navbar: React.FC = () => {
                 <a
                   key={agency}
                   href={`tel:${number}`}
-                  title={`${agency} hotline. Local Ocampo numbers are listed only after they are verified.`}
+                  title={`${agency} hotline, confirmed with the LGU`}
                   className="px-1 py-1 text-xs font-light text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-2"
                 >
                   <span className="font-semibold">{agency}</span> {number}
@@ -108,7 +108,7 @@ const Navbar: React.FC = () => {
               ))}
               <a
                 href="tel:911"
-                title="National emergency hotline. Local Ocampo numbers are listed only after they are verified."
+                title="National emergency number"
                 className="rounded-md bg-white px-2 py-1 text-xs font-semibold text-[#c8102e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span className="sm:hidden">911</span>
@@ -129,7 +129,7 @@ const Navbar: React.FC = () => {
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-6">
           <Link
             to="/"
-            className="flex min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+            className="flex min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 pointer focus-visible:ring-primary-600"
           >
             <img
               src="/logos/webp/BetterOcampo-Mark.webp"
@@ -172,7 +172,7 @@ const Navbar: React.FC = () => {
                       <div className="absolute left-0 z-50 mt-1 w-64 rounded-xl border border-gray-200 bg-white p-1.5 shadow-xl">
                         <Link
                           to="/services"
-                          className="block rounded-lg px-2.5 py-2 text-sm font-semibold text-gray-950 hover:bg-gray-50"
+                          className="block pointer rounded-lg px-2.5 py-2 text-sm font-semibold text-gray-950 hover:bg-gray-50"
                         >
                           All services
                         </Link>
@@ -212,9 +212,17 @@ const Navbar: React.FC = () => {
           </nav>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <div className="hidden md:block">
-              {languageSelect('language-desktop')}
-            </div>
+            <Link
+              to="/report"
+              className={reportCtaClass}
+              aria-current={reportCtaActive ? 'page' : undefined}
+              aria-label={t('navbar.fileReport')}
+            >
+              <ClipboardList className="size-3.5 shrink-0" aria-hidden />
+              <span className="sr-only sm:not-sr-only sm:truncate">
+                {t('navbar.fileReport')}
+              </span>
+            </Link>
             <button
               type="button"
               className="inline-flex h-9 items-center rounded-lg border border-gray-200 px-2.5 text-sm text-gray-950 lg:hidden"
@@ -252,12 +260,15 @@ const Navbar: React.FC = () => {
                   </Link>
                 );
               })}
-              <a
-                href="tel:9475714857"
-                className="flex h-11 items-center border-b border-gray-200 text-sm font-semibold text-[#c8102e]"
-              >
-                MDRRMO: 9475714857
-              </a>
+              {LOCAL_HOTLINES.map(({ agency, number }) => (
+                <a
+                  key={agency}
+                  href={`tel:${number}`}
+                  className="flex h-11 items-center border-b border-gray-200 text-sm font-semibold text-[#c8102e]"
+                >
+                  {agency}: {number}
+                </a>
+              ))}
               <a
                 href="tel:911"
                 className="flex h-11 items-center border-b border-gray-200 text-sm font-semibold text-[#c8102e]"
@@ -287,9 +298,6 @@ const Navbar: React.FC = () => {
                 ))}
               </div>
             ) : null}
-            <div className="mx-auto max-w-7xl px-4 py-3 md:hidden">
-              {languageSelect('language-mobile')}
-            </div>
           </div>
         ) : null}
       </header>

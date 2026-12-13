@@ -6,7 +6,7 @@ import {
   SurfaceCard,
 } from '../components/ui/PageFrame';
 import DirectoryCard from '../components/ui/DirectoryCard';
-import { useLocation, useParams } from 'react-router';
+import { useLocation, useParams, useSearchParams } from 'react-router';
 import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -28,8 +28,8 @@ import SEO from '../components/SEO';
 import ContactView from '../components/government/ContactView';
 import ExecutiveView from '../components/government/ExecutiveView';
 import LegislativeView from '../components/government/LegislativeView';
-import ProjectsMap from '../components/government/ProjectsMap';
-import { projectsBody } from '../components/government/nationalProjects';
+import ProjectsView from '../components/government/ProjectsView';
+import ProjectsIntro from '../components/government/ProjectsIntro';
 import { parseContactMarkdown } from '../components/government/contactDirectory';
 import { parseExecutiveMarkdown } from '../components/government/executiveProfile';
 import {
@@ -53,6 +53,7 @@ export default function Document({
 }: DocumentProps) {
   const params = useParams();
   const { pathname } = useLocation();
+  const [searchParams] = useSearchParams();
   const documentSlug = slug ?? params.documentSlug;
   const category = categoryProp ?? params.category;
   const siteUrl = (
@@ -63,6 +64,7 @@ export default function Document({
   const [nestedIndex, setNestedIndex] = useState<CategoryIndex | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [pageTitle, setPageTitle] = useState<string | null>(null);
 
   const markdownComponents = createMarkdownComponents(
     getTypographyTheme(initialTheme)
@@ -73,6 +75,8 @@ export default function Document({
   ]);
 
   useEffect(() => {
+    setPageTitle(null);
+
     if (!documentSlug || !category || !categoryType) {
       setError('No document specified');
       setLoading(false);
@@ -83,6 +87,8 @@ export default function Document({
       try {
         setLoading(true);
         setError(null);
+        setMarkdownContent(null);
+        setNestedIndex(null);
 
         const isGovernment = categoryType === 'government';
         const categories = isGovernment
@@ -91,34 +97,11 @@ export default function Document({
         const sectionLabel = isGovernment ? 'Government' : 'Services';
         const sectionHref = isGovernment ? '/government' : '/services';
         const categoryData = categories.find(c => c.slug === category);
+        const index = await getCategorySubcategories(category);
+        const listedPage = index.pages.find(page => page.slug === documentSlug);
+        setPageTitle(listedPage?.name ?? null);
 
-        // If the slug maps to its own index, render it as a nested listing
-        if (isNestedCategory(documentSlug)) {
-          const index = await getCategorySubcategories(documentSlug);
-          setNestedIndex(index);
-          setBreadcrumbs([
-            { label: 'Home', href: '/' },
-            { label: sectionLabel, href: sectionHref },
-            {
-              label: categoryData?.category ?? category,
-              href: `${sectionHref}/${category}`,
-            },
-            {
-              label: documentSlug,
-              href: `${sectionHref}/${category}/${documentSlug}`,
-            },
-          ]);
-          return;
-        }
-
-        const content = await loadMarkdownContent(
-          documentSlug,
-          category,
-          categoryType
-        );
-        setMarkdownContent(content);
-
-        setBreadcrumbs(
+        const nextBreadcrumbs =
           documentSlug === 'projects'
             ? [
                 { label: 'Home', href: '/' },
@@ -132,11 +115,34 @@ export default function Document({
                   href: `${sectionHref}/${category}`,
                 },
                 {
-                  label: content.title ?? documentSlug,
+                  label: listedPage?.name ?? documentSlug,
                   href: `${sectionHref}/${category}/${documentSlug}`,
                 },
-              ]
+              ];
+        setBreadcrumbs(nextBreadcrumbs);
+
+        // If the slug maps to its own index, render it as a nested listing
+        if (isNestedCategory(documentSlug)) {
+          const nested = await getCategorySubcategories(documentSlug);
+          setNestedIndex(nested);
+          return;
+        }
+
+        const content = await loadMarkdownContent(
+          documentSlug,
+          category,
+          categoryType
         );
+        setMarkdownContent(content);
+        if (content.title && documentSlug !== 'projects') {
+          setBreadcrumbs(current =>
+            current.map((item, i) =>
+              i === current.length - 1
+                ? { ...item, label: content.title ?? item.label }
+                : item
+            )
+          );
+        }
       } catch (err) {
         setError(
           err instanceof Error ? err.message : 'Failed to load document'
@@ -160,13 +166,22 @@ export default function Document({
   }
 
   if (error) {
+    const uncheckedTitle = pageTitle || 'This page';
     return (
-      <CivicPage>
-        <Breadcrumbs items={breadcrumbs} />
-        <Notice tone="error" title="Document not found">
-          {error}
-        </Notice>
-      </CivicPage>
+      <>
+        <SEO
+          title={uncheckedTitle}
+          description="The information for this page has not been checked yet."
+        />
+        <CivicPage>
+          <Breadcrumbs items={breadcrumbs} />
+          <PageHeader
+            eyebrow="Not checked yet"
+            title={uncheckedTitle}
+            description="The information for this page has not been checked yet. Local fees, schedules, and hotlines stay off until a public source is added."
+          />
+        </CivicPage>
+      </>
     );
   }
 
@@ -229,6 +244,21 @@ export default function Document({
   const legislativeMeta = legislativeRoster
     ? legislativePageMeta(legislativeRoster, `${siteUrl}${pathname}`, siteUrl)
     : null;
+  const projectsMapStage =
+    documentSlug === 'projects' && searchParams.get('view') !== 'table';
+
+  if (projectsMapStage) {
+    return (
+      <>
+        <SEO
+          title={markdownContent.title || 'Projects'}
+          description="Ocampo Cam Sur projects named in the national budget for Ocampo, Camarines Sur."
+          keywords="ocampo cam sur projects, Ocampo Cam Sur projects, Ocampo, Camarines Sur"
+        />
+        <ProjectsView markdown={markdownContent.content} layout="stage" />
+      </>
+    );
+  }
 
   return (
     <>
@@ -291,21 +321,10 @@ export default function Document({
           </>
         ) : documentSlug === 'projects' ? (
           <>
-            <PageHeader
-              title={markdownContent.title || 'Projects'}
-              description={markdownContent.description}
-            />
-            <ProjectsMap markdown={markdownContent.content} />
-            <SurfaceCard as="article" className="p-5 sm:p-8">
-              <div className="markdown-content">
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
-                  components={markdownComponents}
-                >
-                  {projectsBody(markdownContent.content)}
-                </ReactMarkdown>
-              </div>
-            </SurfaceCard>
+            <PageHeader title="Projects">
+              <ProjectsIntro className="mt-2 sm:text-base" />
+            </PageHeader>
+            <ProjectsView markdown={markdownContent.content} />
           </>
         ) : (
           <SurfaceCard as="article" className="p-5 sm:p-8">

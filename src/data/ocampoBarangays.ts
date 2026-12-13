@@ -1,4 +1,6 @@
-/** PSA census counts per barangay, as tabulated by PhilAtlas. Keyed by PSGC. */
+/** PSA 2015 and 2020 census counts per barangay, as tabulated by PhilAtlas.
+ *  All 25 barangays match that table. 2024 counts are municipal only.
+ */
 
 export type BarangayPopulation = {
   pop2020: number;
@@ -22,6 +24,15 @@ export const DENSITY_STOPS: [number, string][] = [
   [500, '#60a5fa'],
   [1000, '#2563eb'],
   [3000, '#1e3a8a'],
+];
+
+/** Budget lines in a barangay, and the projects-map fill at that count. */
+export const PROJECT_COUNT_STOPS: [number, string][] = [
+  [0, '#eef2f7'],
+  [1, '#bfdbfe'],
+  [3, '#60a5fa'],
+  [5, '#2563eb'],
+  [8, '#1e3a8a'],
 ];
 
 export const barangayPopulation: Record<string, BarangayPopulation> = {
