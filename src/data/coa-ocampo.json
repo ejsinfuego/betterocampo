@@ -1,0 +1,793 @@
+{
+  "meta": {
+    "slug": "mun-ocampo-camarines-sur",
+    "lguName": "Ocampo",
+    "province": "Camarines Sur",
+    "region": "R05",
+    "psgc": "0501725000",
+    "incomeClass": "3rd",
+    "population": 49535,
+    "populationYear": 2024,
+    "sourceUrl": "https://audits.bettergov.ph/lgu/mun-ocampo-camarines-sur",
+    "apiUrl": "https://audits.bettergov.ph/api/v1/lgus/mun-ocampo-camarines-sur",
+    "fetchedAt": "2026-12-13T00:11:28.999Z",
+    "disclaimer": "Covers 1,927 unified Philippine Provinces, Cities, and Municipalities across 24 fiscal years (CY 2002–2025) from COA Annual Financial Reports, enriched with PSA PSGC Q2 2024 classifications and 2015/2020/2024 census populations. Accounting standards span NGAS (2002–2014), PPSAS (2015–2019), and IPSAS (2020–2025). All monetary figures are normalized to exact Philippine Pesos (PHP).",
+    "inspectedYear": 2025
+  },
+  "statements": [
+    {
+      "fiscalYear": 2025,
+      "accountingEra": "IPSAS",
+      "assets": 681947000,
+      "liabilities": 218949000,
+      "equity": 462998000,
+      "revenue": 247107000,
+      "expenses": 190003000,
+      "surplusDeficit": 41005000,
+      "assetsPerCapita": 13766.97,
+      "liabilitiesPerCapita": 4420.09,
+      "equityPerCapita": 9346.89,
+      "revenuePerCapita": 4988.53,
+      "expensesPerCapita": 3835.73,
+      "surplusPerCapita": 827.8
+    },
+    {
+      "fiscalYear": 2024,
+      "accountingEra": "IPSAS",
+      "assets": 522482000,
+      "liabilities": 83514000,
+      "equity": 438968000,
+      "revenue": 211450000,
+      "expenses": 180209000,
+      "surplusDeficit": 13788000,
+      "assetsPerCapita": 10547.73,
+      "liabilitiesPerCapita": 1685.96,
+      "equityPerCapita": 8861.77,
+      "revenuePerCapita": 4268.7,
+      "expensesPerCapita": 3638.01,
+      "surplusPerCapita": 278.35
+    },
+    {
+      "fiscalYear": 2023,
+      "accountingEra": "IPSAS",
+      "assets": 509748000,
+      "liabilities": 122468000,
+      "equity": 387280000,
+      "revenue": 202187000,
+      "expenses": 148641000,
+      "surplusDeficit": 42773000,
+      "assetsPerCapita": 10290.66,
+      "liabilitiesPerCapita": 2472.35,
+      "equityPerCapita": 7818.31,
+      "revenuePerCapita": 4081.7,
+      "expensesPerCapita": 3000.73,
+      "surplusPerCapita": 863.49
+    },
+    {
+      "fiscalYear": 2022,
+      "accountingEra": "IPSAS",
+      "assets": 494844000,
+      "liabilities": 150177000,
+      "equity": 344667000,
+      "revenue": 228812000,
+      "expenses": 136776000,
+      "surplusDeficit": 72974000,
+      "assetsPerCapita": 9989.79,
+      "liabilitiesPerCapita": 3031.74,
+      "equityPerCapita": 6958.05,
+      "revenuePerCapita": 4619.2,
+      "expensesPerCapita": 2761.2,
+      "surplusPerCapita": 1473.18
+    },
+    {
+      "fiscalYear": 2021,
+      "accountingEra": "IPSAS",
+      "assets": 389228000,
+      "liabilities": 117093000,
+      "equity": 272135000,
+      "revenue": 164611000,
+      "expenses": 113017000,
+      "surplusDeficit": 36578000,
+      "assetsPerCapita": 7857.64,
+      "liabilitiesPerCapita": 2363.84,
+      "equityPerCapita": 5493.79,
+      "revenuePerCapita": 3323.13,
+      "expensesPerCapita": 2281.56,
+      "surplusPerCapita": 738.43
+    },
+    {
+      "fiscalYear": 2020,
+      "accountingEra": "IPSAS",
+      "assets": 335435000,
+      "liabilities": 112181000,
+      "equity": 223254000,
+      "revenue": 155651000,
+      "expenses": 121632000,
+      "surplusDeficit": 29032000,
+      "assetsPerCapita": 6771.68,
+      "liabilitiesPerCapita": 2264.68,
+      "equityPerCapita": 4507,
+      "revenuePerCapita": 3142.24,
+      "expensesPerCapita": 2455.48,
+      "surplusPerCapita": 586.09
+    },
+    {
+      "fiscalYear": 2019,
+      "accountingEra": "PPSAS",
+      "assets": 286165000,
+      "liabilities": 104849000,
+      "equity": 181316000,
+      "revenue": 137027000,
+      "expenses": 109715000,
+      "surplusDeficit": 27312000,
+      "assetsPerCapita": 5777.03,
+      "liabilitiesPerCapita": 2116.66,
+      "equityPerCapita": 3660.36,
+      "revenuePerCapita": 2766.27,
+      "expensesPerCapita": 2214.9,
+      "surplusPerCapita": 551.37
+    },
+    {
+      "fiscalYear": 2018,
+      "accountingEra": "PPSAS",
+      "assets": 274455000,
+      "liabilities": 130471000,
+      "equity": 143983000,
+      "revenue": 137400000,
+      "expenses": 116254000,
+      "surplusDeficit": 21146000,
+      "assetsPerCapita": 5540.63,
+      "liabilitiesPerCapita": 2633.92,
+      "equityPerCapita": 2906.69,
+      "revenuePerCapita": 2773.8,
+      "expensesPerCapita": 2346.91,
+      "surplusPerCapita": 426.89
+    },
+    {
+      "fiscalYear": 2017,
+      "accountingEra": "PPSAS",
+      "assets": 233804000,
+      "liabilities": 111744000,
+      "equity": 122060000,
+      "revenue": 119038000,
+      "expenses": 96304000,
+      "surplusDeficit": 22734000,
+      "assetsPerCapita": 4719.98,
+      "liabilitiesPerCapita": 2255.86,
+      "equityPerCapita": 2464.12,
+      "revenuePerCapita": 2403.11,
+      "expensesPerCapita": 1944.16,
+      "surplusPerCapita": 458.95
+    },
+    {
+      "fiscalYear": 2016,
+      "accountingEra": "PPSAS",
+      "assets": 188794000,
+      "liabilities": 88497000,
+      "equity": 100297000,
+      "revenue": 105646000,
+      "expenses": 88304000,
+      "surplusDeficit": 17342000,
+      "assetsPerCapita": 3811.33,
+      "liabilitiesPerCapita": 1786.55,
+      "equityPerCapita": 2024.77,
+      "revenuePerCapita": 2132.75,
+      "expensesPerCapita": 1782.66,
+      "surplusPerCapita": 350.1
+    },
+    {
+      "fiscalYear": 2015,
+      "accountingEra": "PPSAS",
+      "assets": 149007000,
+      "liabilities": 70392000,
+      "equity": 78615000,
+      "revenue": 94966000,
+      "expenses": 68733000,
+      "surplusDeficit": 26233000,
+      "assetsPerCapita": 3008.12,
+      "liabilitiesPerCapita": 1421.06,
+      "equityPerCapita": 1587.06,
+      "revenuePerCapita": 1917.15,
+      "expensesPerCapita": 1387.56,
+      "surplusPerCapita": 529.59
+    },
+    {
+      "fiscalYear": 2014,
+      "accountingEra": "NGAS",
+      "assets": 108909000,
+      "liabilities": 50998000,
+      "equity": 57910000,
+      "revenue": 84245000,
+      "expenses": 71521000,
+      "surplusDeficit": 12724000,
+      "assetsPerCapita": 2198.63,
+      "liabilitiesPerCapita": 1029.53,
+      "equityPerCapita": 1169.07,
+      "revenuePerCapita": 1700.72,
+      "expensesPerCapita": 1443.85,
+      "surplusPerCapita": 256.87
+    },
+    {
+      "fiscalYear": 2013,
+      "accountingEra": "NGAS",
+      "assets": 96127000,
+      "liabilities": 47373000,
+      "equity": 48755000,
+      "revenue": 73594000,
+      "expenses": 68349000,
+      "surplusDeficit": 5245000,
+      "assetsPerCapita": 1940.59,
+      "liabilitiesPerCapita": 956.35,
+      "equityPerCapita": 984.25,
+      "revenuePerCapita": 1485.7,
+      "expensesPerCapita": 1379.81,
+      "surplusPerCapita": 105.88
+    },
+    {
+      "fiscalYear": 2012,
+      "accountingEra": "NGAS",
+      "assets": 88722363.14,
+      "liabilities": 41964610.66,
+      "equity": 46757752.48,
+      "revenue": 72181867.9,
+      "expenses": 59841117.17,
+      "surplusDeficit": 12340750.73,
+      "assetsPerCapita": 1791.1,
+      "liabilitiesPerCapita": 847.17,
+      "equityPerCapita": 943.93,
+      "revenuePerCapita": 1457.19,
+      "expensesPerCapita": 1208.06,
+      "surplusPerCapita": 249.13
+    },
+    {
+      "fiscalYear": 2011,
+      "accountingEra": "NGAS",
+      "assets": 62878000,
+      "liabilities": 26989000,
+      "equity": 35889000,
+      "revenue": 66088000,
+      "expenses": 57085000,
+      "surplusDeficit": 9003000,
+      "assetsPerCapita": 1269.37,
+      "liabilitiesPerCapita": 544.85,
+      "equityPerCapita": 724.52,
+      "revenuePerCapita": 1334.17,
+      "expensesPerCapita": 1152.42,
+      "surplusPerCapita": 181.75
+    },
+    {
+      "fiscalYear": 2010,
+      "accountingEra": "NGAS",
+      "assets": 54661737.9,
+      "liabilities": 25334305.01,
+      "equity": 29327432.89,
+      "revenue": 59764568.8,
+      "expenses": 51722043.38,
+      "surplusDeficit": 8042525.42,
+      "assetsPerCapita": 1103.5,
+      "liabilitiesPerCapita": 511.44,
+      "equityPerCapita": 592.05,
+      "revenuePerCapita": 1206.51,
+      "expensesPerCapita": 1044.15,
+      "surplusPerCapita": 162.36
+    },
+    {
+      "fiscalYear": 2009,
+      "accountingEra": "NGAS",
+      "assets": 54026850.68,
+      "liabilities": 24272163.44,
+      "equity": 29754687.24,
+      "revenue": 55994464.33,
+      "expenses": 47711386,
+      "surplusDeficit": 8283078.33,
+      "assetsPerCapita": 1090.68,
+      "liabilitiesPerCapita": 490,
+      "equityPerCapita": 600.68,
+      "revenuePerCapita": 1130.4,
+      "expensesPerCapita": 963.19,
+      "surplusPerCapita": 167.22
+    },
+    {
+      "fiscalYear": 2008,
+      "accountingEra": "NGAS",
+      "assets": 41511886.3,
+      "liabilities": 17303674.74,
+      "equity": 24208211.56,
+      "revenue": 50836471.82,
+      "expenses": 43773561.36,
+      "surplusDeficit": 7062910.46,
+      "assetsPerCapita": 838.03,
+      "liabilitiesPerCapita": 349.32,
+      "equityPerCapita": 488.71,
+      "revenuePerCapita": 1026.27,
+      "expensesPerCapita": 883.69,
+      "surplusPerCapita": 142.58
+    },
+    {
+      "fiscalYear": 2007,
+      "accountingEra": "NGAS",
+      "assets": 28274820,
+      "liabilities": 10384370,
+      "equity": 17890450,
+      "revenue": 42033370,
+      "expenses": 39517420,
+      "surplusDeficit": -732290,
+      "assetsPerCapita": 570.8,
+      "liabilitiesPerCapita": 209.64,
+      "equityPerCapita": 361.17,
+      "revenuePerCapita": 848.56,
+      "expensesPerCapita": 797.77,
+      "surplusPerCapita": -14.78
+    },
+    {
+      "fiscalYear": 2006,
+      "accountingEra": "NGAS",
+      "assets": 28014540,
+      "liabilities": 9058190,
+      "equity": 18956350,
+      "revenue": 41604900,
+      "expenses": 37755760,
+      "surplusDeficit": -336880,
+      "assetsPerCapita": 565.55,
+      "liabilitiesPerCapita": 182.86,
+      "equityPerCapita": 382.69,
+      "revenuePerCapita": 839.91,
+      "expensesPerCapita": 762.2,
+      "surplusPerCapita": -6.8
+    },
+    {
+      "fiscalYear": 2005,
+      "accountingEra": "NGAS",
+      "assets": 22105800,
+      "liabilities": 2787600,
+      "equity": 19318200,
+      "revenue": 35145300,
+      "expenses": 29785400,
+      "surplusDeficit": 3767200,
+      "assetsPerCapita": 446.27,
+      "liabilitiesPerCapita": 56.28,
+      "equityPerCapita": 389.99,
+      "revenuePerCapita": 709.5,
+      "expensesPerCapita": 601.3,
+      "surplusPerCapita": 76.05
+    },
+    {
+      "fiscalYear": 2004,
+      "accountingEra": "NGAS",
+      "assets": 18517200,
+      "liabilities": 1874800,
+      "equity": 16642400,
+      "revenue": 32087500,
+      "expenses": 30711300,
+      "surplusDeficit": 9500,
+      "assetsPerCapita": 373.82,
+      "liabilitiesPerCapita": 37.85,
+      "equityPerCapita": 335.97,
+      "revenuePerCapita": 647.77,
+      "expensesPerCapita": 619.99,
+      "surplusPerCapita": 0.19
+    },
+    {
+      "fiscalYear": 2003,
+      "accountingEra": "NGAS",
+      "assets": 18639800,
+      "liabilities": 2008900,
+      "equity": 16630900,
+      "revenue": 32761000,
+      "expenses": 29855200,
+      "surplusDeficit": 1921600,
+      "assetsPerCapita": 376.3,
+      "liabilitiesPerCapita": 40.56,
+      "equityPerCapita": 335.74,
+      "revenuePerCapita": 661.37,
+      "expensesPerCapita": 602.71,
+      "surplusPerCapita": 38.79
+    },
+    {
+      "fiscalYear": 2002,
+      "accountingEra": "NGAS",
+      "assets": 17827300,
+      "liabilities": 3109300,
+      "equity": 14718000,
+      "revenue": 29519000,
+      "expenses": 28498800,
+      "surplusDeficit": 161000,
+      "assetsPerCapita": 359.89,
+      "liabilitiesPerCapita": 62.77,
+      "equityPerCapita": 297.12,
+      "revenuePerCapita": 595.92,
+      "expensesPerCapita": 575.33,
+      "surplusPerCapita": 3.25
+    }
+  ],
+  "opinions": [
+    {
+      "fiscalYear": 2025,
+      "opinion": "Qualified",
+      "rawOpinion": "Qualified",
+      "sourceFile": "2025_Volume_II.pdf",
+      "sourcePage": 201,
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "The accuracy, existence, reliability, and completeness of the Property, Plant and Equipment could not be ascertained due to: (a) Discrepancies noted between the FS and RPCPPE amounting to ₱151,365,929.67; (b) Lack of complete, updated, and reconciled property records that could support the reported balances; and (c) Non-reclassification of PPE accounts valued below the capitalization threshold of ₱50,000.00.",
+          "amount": 151365929.67,
+          "page": 201
+        }
+      ]
+    },
+    {
+      "fiscalYear": 2024,
+      "opinion": "Qualified",
+      "rawOpinion": "Qualified",
+      "sourceFile": "2024_Volume_II.pdf",
+      "sourcePage": 265,
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "Discrepancies noted in the accounting balance and physical count balance of the Property, Plant, and Equipment account amounting to ₱126,439,567.26.",
+          "amount": 126439567.26,
+          "page": 265
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Inclusion of various items recorded in the RPCPPE valued below ₱50,000.00.",
+          "amount": 50000,
+          "page": 265
+        },
+        {
+          "category": "Non-Submission of FS",
+          "text": "Non-submission/non-presentation of a complete PPE Ledger Cards and PPE Property Cards that will support the reported balances.",
+          "amount": null,
+          "page": 265
+        }
+      ]
+    },
+    {
+      "fiscalYear": 2023,
+      "opinion": "Qualified",
+      "rawOpinion": "Qualified",
+      "sourceFile": "2023_Volume_II.pdf",
+      "sourcePage": 200,
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "The accuracy and validity of Property, Plant, and Equipment (PPE) reported at ₱246,652,007.30 (excluding Construction in Progress) for CY 2023 could not be relied upon due to: a) discrepancies between the accounting balances and the Report on the Physical Count of Property, Plant and Equipment (RPCPPE) amounting to ₱67,563,926.31; and b) the prior year balances of various PPE accounts have no composition or breakdown amounting to ₱41,179,988.79.",
+          "amount": 246652007.3,
+          "page": 200
+        }
+      ]
+    },
+    {
+      "fiscalYear": 2022,
+      "opinion": "Qualified",
+      "rawOpinion": "Qualified Modified",
+      "sourceFile": "2022_Volume_II.pdf",
+      "sourcePage": 215,
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "Property, Plant, and Equipment (PPE) account amounting to ₱61,889,218.44 as of December 31, 2022, excluding Infrastructures and Construction in Progress accounts, did not reconcile with the consolidated amount of submitted Report on the Physical Count of Property, Plant, and Equipment (RPCPPE) with a total amount of ₱36,358,462.32, resulting in a net difference of ₱25,530,756.12.",
+          "amount": 61889218.44,
+          "page": 215
+        }
+      ]
+    },
+    {
+      "fiscalYear": 2020,
+      "opinion": "Qualified",
+      "rawOpinion": "Qualified",
+      "sourceFile": "2020_Volume_II.pdf",
+      "sourcePage": 306,
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "The existence, completeness and accuracy of Property, Plant and Equipment (PPE) balance of ₱165.45 million could not be ascertained due to unreconciled balance of movable properties between Report on Physical Count of Property, Plant and Equipment (RPCPPE) and accounting records by ₱20.11 million and non- submission of RPCPPE on 21 PPE accounts.",
+          "amount": 165450000,
+          "page": 306
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Completed projects and procurement of tools/equipment amounting to ₱13.39 million were not recognized in the books, thus, resulting in understatement of the related Asset and Government Equity accounts by the same amount while projects totaling ₱32.29 million remained in the Construction in Progress account despite its completion.",
+          "amount": 32290000,
+          "page": 306
+        },
+        {
+          "category": "PPE & Land",
+          "text": "The accuracy, reliability and existence of the recorded Road Network account amounting to ₱7.17 million could not be ascertained due to the absence of required inventory reports",
+          "amount": 7170000,
+          "page": 306
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Inventory accounts totaling ₱17.82 million could not be relied upon because issued inventories were not recorded as expense.",
+          "amount": 17820000,
+          "page": 306
+        }
+      ]
+    },
+    {
+      "fiscalYear": 2019,
+      "opinion": "Qualified",
+      "rawOpinion": "Qualified",
+      "sourceFile": "2019_Volume_II.pdf",
+      "sourcePage": 216,
+      "findings": [
+        {
+          "category": "Cash & Bank",
+          "text": "Unrecorded receipts of funds resulted in the in the understatement of Cash in Bank- LCCA, Due to Other Funds and Due to NGAs accounts by ₱11.1 million, ₱5.55 million, and ₱5.55 million, respectively.",
+          "amount": 11100000,
+          "page": 216
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Non-recognition of completed projects and procurement of tools/equipment amounting to ₱16.858 million in the books resulting in the understatement of the related PPE and Government Equity accounts.",
+          "amount": 16858000,
+          "page": 216
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Property, Plant and Equipment amounting to ₱1.985 million was closed to Prior Period Adjustment account instead of Construction in Progress-Infrastructure Assets, resulting in the overstatement of this account and Government Equity.",
+          "amount": 1985000,
+          "page": 216
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "Doubtful Inventory accounts balance amounting to ₱15.650 million due to failure to derecognize to expense account the inventories already issued/distributed, thus, overstating Inventory and Government Equity accounts",
+          "amount": 15650000,
+          "page": 216
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Unreconciled property and accounting records on movable PPE by ₱23.428 million.",
+          "amount": 23428000,
+          "page": 216
+        }
+      ]
+    },
+    {
+      "fiscalYear": 2018,
+      "opinion": "Qualified",
+      "rawOpinion": "Qualified",
+      "sourceFile": "2018_Volume_II.pdf",
+      "sourcePage": 210,
+      "findings": [
+        {
+          "category": "PPE & Land",
+          "text": "Completed projects and procurement of tools/equipment amounting to P12.977 million were not recognized in the books resulting in the understatement of the related PPE and government equity accounts; and,",
+          "amount": 12977000,
+          "page": 210
+        },
+        {
+          "category": "Inventories & Supplies",
+          "text": "No physical inventory of supplies and inventory was conducted, thus validity and existence of Inventory accounts amounting to P9.721 million cannot be relied upon; and (c) property and accounting records on movable properties were not reconciled by P11.157 million.",
+          "amount": 11157000,
+          "page": 210
+        }
+      ]
+    },
+    {
+      "fiscalYear": 2017,
+      "opinion": "Qualified",
+      "rawOpinion": "Qualified Modified",
+      "sourceFile": "2017_Volume_II.pdf",
+      "sourcePage": 241,
+      "findings": [
+        {
+          "category": "Cash & Bank",
+          "text": "The Cash-in-Bank, Local Currency Account (LCCA) account balance for all funds totaling P64.856 million did not reconcile by P8.549 million with confirmed bank balances and differed by P1.745 million with cashbook balances; and,",
+          "amount": 64856000,
+          "page": 241
+        },
+        {
+          "category": "Receivables & Taxes",
+          "text": "Unrecorded receipts and disbursements of funds resulted in the understatement of Cash-in-Bank-LCCA, Due to NGAs, Trust Liabilities -DRRMF, and Due from LGUs accounts by P9.054 million, P11.329 million, P0.725 million, and P3.000 million, in order; and,",
+          "amount": 11329000,
+          "page": 241
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Seven constructed and completed projects costing P11.514 million were not recorded to appropriate PPE accounts, resulting to the understatement of the related PPE and Equity accounts by P11.329 million.",
+          "amount": 11514000,
+          "page": 241
+        },
+        {
+          "category": "PPE & Land",
+          "text": "On-going or 42.83 percent project amounting to P1.701 million was not recorded as a debit to Construction in Progress (CIP) but rather to the Due to NGAs account, thus understating the CIP and Due to NGAs accounts by P1.701.",
+          "amount": 1701000,
+          "page": 241
+        },
+        {
+          "category": "PPE & Land",
+          "text": "Procurement of Inventory amounting to P0.604 million was booked up as Property, Plant and Equipment, resulting in the overtatement and understatement of PPE and Inventory accounts by the same amount; and,",
+          "amount": 604000,
+          "page": 242
+        },
+        {
+          "category": "PPE & Land",
+          "text": "The 60 percent or P0.515 million PCSO counterpart to the donated ambulance was not booked up to Other Transportation account, resulting in the understatement of the related PPE and Equity accounts by the same amount.",
+          "amount": 515000,
+          "page": 242
+        }
+      ]
+    }
+  ],
+  "barangays": [
+    {
+      "fiscalYear": 2025,
+      "reportingBarangayCount": 2,
+      "totalBarangays": 25,
+      "assets": 12007000,
+      "liabilities": 348000,
+      "equity": 11659000,
+      "revenue": 7618000,
+      "expenses": 7741000,
+      "surplusDeficit": -123000
+    },
+    {
+      "fiscalYear": 2024,
+      "reportingBarangayCount": 4,
+      "totalBarangays": 25,
+      "assets": 28261000,
+      "liabilities": 154000,
+      "equity": 28108000,
+      "revenue": 16917000,
+      "expenses": 16248000,
+      "surplusDeficit": 668000
+    },
+    {
+      "fiscalYear": 2023,
+      "reportingBarangayCount": 0,
+      "totalBarangays": 25,
+      "assets": null,
+      "liabilities": null,
+      "equity": null,
+      "revenue": null,
+      "expenses": null,
+      "surplusDeficit": null
+    },
+    {
+      "fiscalYear": 2022,
+      "reportingBarangayCount": 3,
+      "totalBarangays": 25,
+      "assets": 17673000,
+      "liabilities": 163000,
+      "equity": 17511000,
+      "revenue": 12856000,
+      "expenses": 10190000,
+      "surplusDeficit": 2666000
+    },
+    {
+      "fiscalYear": 2021,
+      "reportingBarangayCount": 0,
+      "totalBarangays": 25,
+      "assets": null,
+      "liabilities": null,
+      "equity": null,
+      "revenue": null,
+      "expenses": null,
+      "surplusDeficit": null
+    },
+    {
+      "fiscalYear": 2020,
+      "reportingBarangayCount": 2,
+      "totalBarangays": 25,
+      "assets": 11627000,
+      "liabilities": 32000,
+      "equity": 11595000,
+      "revenue": 9434000,
+      "expenses": 6644000,
+      "surplusDeficit": 2790000
+    },
+    {
+      "fiscalYear": 2019,
+      "reportingBarangayCount": 0,
+      "totalBarangays": 25,
+      "assets": null,
+      "liabilities": null,
+      "equity": null,
+      "revenue": null,
+      "expenses": null,
+      "surplusDeficit": null
+    },
+    {
+      "fiscalYear": 2018,
+      "reportingBarangayCount": 4,
+      "totalBarangays": 25,
+      "assets": 11202000,
+      "liabilities": 1132000,
+      "equity": 10070000,
+      "revenue": 9178000,
+      "expenses": 7364000,
+      "surplusDeficit": 1814000
+    },
+    {
+      "fiscalYear": 2017,
+      "reportingBarangayCount": 6,
+      "totalBarangays": 25,
+      "assets": 16871000,
+      "liabilities": 302000,
+      "equity": 16569000,
+      "revenue": 13501000,
+      "expenses": 10613000,
+      "surplusDeficit": 2888000
+    },
+    {
+      "fiscalYear": 2016,
+      "reportingBarangayCount": 8,
+      "totalBarangays": 25,
+      "assets": 16601000,
+      "liabilities": 575000,
+      "equity": 16026000,
+      "revenue": 13801000,
+      "expenses": 10807000,
+      "surplusDeficit": 2994000
+    },
+    {
+      "fiscalYear": 2015,
+      "reportingBarangayCount": 0,
+      "totalBarangays": 25,
+      "assets": null,
+      "liabilities": null,
+      "equity": null,
+      "revenue": null,
+      "expenses": null,
+      "surplusDeficit": null
+    },
+    {
+      "fiscalYear": 2014,
+      "reportingBarangayCount": 0,
+      "totalBarangays": 25,
+      "assets": null,
+      "liabilities": null,
+      "equity": null,
+      "revenue": null,
+      "expenses": null,
+      "surplusDeficit": null
+    },
+    {
+      "fiscalYear": 2013,
+      "reportingBarangayCount": 0,
+      "totalBarangays": 25,
+      "assets": null,
+      "liabilities": null,
+      "equity": null,
+      "revenue": null,
+      "expenses": null,
+      "surplusDeficit": null
+    },
+    {
+      "fiscalYear": 2012,
+      "reportingBarangayCount": 25,
+      "totalBarangays": 25,
+      "assets": 33560138.76,
+      "liabilities": 707712.05,
+      "equity": 32852426.71,
+      "revenue": 31050251.43,
+      "expenses": 26375954.63,
+      "surplusDeficit": 4674296.8
+    },
+    {
+      "fiscalYear": 2011,
+      "reportingBarangayCount": 10,
+      "totalBarangays": 25,
+      "assets": 10603000,
+      "liabilities": 243000,
+      "equity": 10360000,
+      "revenue": 11571000,
+      "expenses": 10787000,
+      "surplusDeficit": 784000
+    },
+    {
+      "fiscalYear": 2010,
+      "reportingBarangayCount": 0,
+      "totalBarangays": null,
+      "assets": null,
+      "liabilities": null,
+      "equity": null,
+      "revenue": null,
+      "expenses": null,
+      "surplusDeficit": null
+    }
+  ]
+}

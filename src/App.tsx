@@ -20,6 +20,7 @@ const Document = lazy(() => import('./pages/Document'));
 const Government = lazy(() => import('./pages/Government'));
 const Search = lazy(() => import('./pages/Search'));
 const About = lazy(() => import('./pages/About'));
+const Finances = lazy(() => import('./pages/Finances'));
 const Needs = lazy(() => import('./pages/Needs'));
 const FileReport = lazy(() => import('./pages/report/FileReport'));
 const TrackReport = lazy(() => import('./pages/report/TrackReport'));
@@ -86,6 +87,7 @@ function AppFrame() {
             />
             <Route path="/admin/reports" element={<ReportsAdmin />} />
             <Route path="/about" element={<About />} />
+            <Route path="/finances" element={<Finances />} />
             <Route path="/:lang/:documentSlug" element={<Document />} />
             <Route path="/:documentSlug" element={<Document />} />
           </Routes>

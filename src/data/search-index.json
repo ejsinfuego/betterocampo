@@ -297,6 +297,17 @@
     "url": "/government/departments/contact"
   },
   {
+    "id": "finances",
+    "title": "Financial transparency",
+    "description": "Commission on Audit financial statements, audit opinions, and barangay aggregates for the Municipality of Ocampo, Camarines Sur.",
+    "content": "Financial transparency Commission on Audit COA audit opinions findings municipal financial statements barangay aggregates Ocampo Camarines Sur NGAS PPSAS IPSAS",
+    "type": "government",
+    "category": "Finances",
+    "categorySlug": "finances",
+    "slug": "finances",
+    "url": "/finances"
+  },
+  {
     "id": "projects",
     "title": "Ocampo Cam Sur projects",
     "description": "No FY2027 health-facility or irrigation line returned for the query \"Ocampo\" in Region V.",

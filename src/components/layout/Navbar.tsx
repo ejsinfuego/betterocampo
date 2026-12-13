@@ -67,6 +67,7 @@ const Navbar: React.FC = () => {
     { label: t('navbar.needs'), href: '/needs' },
     { label: t('navbar.services'), href: '/services' },
     { label: t('navbar.government'), href: '/government' },
+    { label: t('navbar.finances'), href: '/finances' },
     { label: 'Projects', href: '/projects' },
     { label: 'About', href: '/about' },
   ];

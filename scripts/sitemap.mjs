@@ -62,6 +62,7 @@ function collectPages() {
   add(pages, '/needs', '0.8');
   add(pages, '/services', '0.8');
   add(pages, '/government', '0.8');
+  add(pages, '/finances', '0.8');
   add(pages, '/about', '0.5');
   add(pages, '/search', '0.4');
 
